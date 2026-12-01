@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alice Series — 知がつながり、創造がめぐり、人の可能性がひらかれる。</title>
+  <meta name="description" content="学ぶ。考える。創る。生きる。常駐する AI キャラクター Alice と一緒に作業する、次世代の知的活動プラットフォーム。" />
+  <link rel="icon" href="assets/logo.png" type="image/png" />
+  <style>
+    :root {
+      --bg: #eef4ff;
+      --surface: rgba(255, 255, 255, 0.84);
+      --surface-strong: #ffffff;
+      --navy: #0c1a44;
+      --ink: #1b2a52;
+      --sub: #53638c;
+      --line: rgba(37, 99, 235, 0.14);
+      --accent: #2563eb;
+      --radius: 20px;
+      --shadow: 0 14px 40px rgba(12, 26, 68, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans JP", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 520px at 12% -5%, rgba(125, 179, 255, 0.35), transparent 65%),
+        radial-gradient(760px 480px at 92% 8%, rgba(167, 139, 250, 0.22), transparent 60%),
+        var(--bg);
+      line-height: 1.75;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+
+    .container {
+      width: min(1080px, 92vw);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(238, 244, 255, 0.78);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--navy);
+      letter-spacing: 0.03em;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-links a { color: var(--ink); }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      margin: 26px 0 42px;
+      border-radius: 28px;
+      overflow: hidden;
+      min-height: 360px;
+      color: #fff;
+      background: #0c1a44 url("assets/hero.jpg") center / cover no-repeat;
+      box-shadow: 0 24px 60px rgba(12, 26, 68, 0.22);
+      display: flex;
+      align-items: flex-end;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, rgba(10, 22, 58, 0.90) 0%, rgba(16, 36, 92, 0.72) 52%, rgba(28, 63, 148, 0.34) 100%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      padding: 46px 42px;
+      max-width: 720px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #e6efff;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(26px, 4.2vw, 40px);
+      line-height: 1.28;
+      letter-spacing: 0.02em;
+    }
+    .hero p {
+      margin: 0 0 24px;
+      font-size: 15.5px;
+      color: #dce8ff;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary {
+      background: #ffffff;
+      color: var(--navy);
+      box-shadow: 0 8px 24px rgba(12, 26, 68, 0.22);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.22); }
+
+    /* Sections */
+    section { margin: 52px 0; }
+    .sec-head { margin-bottom: 22px; }
+    .sec-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .sec-head h2 {
+      margin: 4px 0 6px;
+      font-size: clamp(22px, 3vw, 28px);
+      color: var(--navy);
+    }
+    .sec-head p {
+      margin: 0;
+      color: var(--sub);
+      font-size: 14.5px;
+    }
+
+    /* Philosophy card */
+    .quote-card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .quote-card img {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 2px solid #fff;
+      box-shadow: 0 8px 20px rgba(12, 26, 68, 0.15);
+    }
+    .quote-card blockquote {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .quote-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--sub);
+    }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface-strong);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--c, var(--accent));
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .card-head img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #f3f6ff;
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 17px;
+      color: var(--navy);
+    }
+    .card .role {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--c, var(--accent));
+    }
+    .card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--sub);
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .tag {
+      font-size: 11.5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #f1f5ff;
+      color: #354775;
+    }
+
+    /* Flow steps */
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+    .step-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+    .step h3 {
+      margin: 4px 0 6px;
+      font-size: 15.5px;
+      color: var(--navy);
+    }
+    .step p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--sub);
+    }
+
+    /* Tools strip */
+    .tools {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .tool-card {
+      background: var(--surface-strong);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .tool-card img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex: none;
+    }
+    .tool-card h3 { margin: 0 0 4px; font-size: 15.5px; color: var(--navy); }
+    .tool-card p { margin: 0; font-size: 13px; color: var(--sub); }
+
+    /* Footer */
+    footer {
+      margin-top: 64px;
+      padding: 28px 0 42px;
+      border-top: 1px solid var(--line);
+      color: var(--sub);
+      font-size: 13px;
+    }
+    .foot-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .hero-inner { padding: 30px 22px; }
+      .quote-card { grid-template-columns: 1fr; }
+      .nav-links { gap: 12px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <img src="assets/logo.png" alt="Alice Series ロゴ" />
+        <span>Alice Series</span>
+      </a>
+      <nav class="nav-links" aria-label="メインナビゲーション">
+        <a href="#vision">理念</a>
+        <a href="#apps">4大ドメイン</a>
+        <a href="#flow">体験の流れ</a>
+        <a href="https://github.com/lua720s" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero" aria-label="Alice Series 紹介">
+      <div class="hero-inner">
+        <span class="badge">✦ ACTIVE DEVELOPMENT · NEXT-GEN PLATFORM</span>
+        <h1>知がつながり、創造がめぐり、<br />人の可能性がひらかれる。</h1>
+        <p>
+          学ぶ。考える。創る。生きる。常駐する AI キャラクター <strong>Alice</strong> と対話しながら、
+          知識獲得・記憶・創作・生活管理・協働をひとつの流れで支える次世代の知的活動プラットフォームです。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#apps">シリーズを見る</a>
+          <a class="btn btn-ghost" href="https://github.com/lua720s" target="_blank" rel="noopener noreferrer">GitHub (@lua720s)</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="vision">
+      <div class="quote-card">
+        <img src="assets/face.jpg" alt="Alice キャラクターアイコン" />
+        <div>
+          <blockquote>「人間に努力を要求するだけでなく、人間が努力できる環境を技術で作る。」</blockquote>
+          <p>
+            資料の整理、学習計画の分解、復習のスケジューリング、アプリ間の行き来といった「メタ作業」をシステム側が引き受け、
+            人間が本質的な思考・学習・創作に集中できる体験を目指しています。オフラインでも動く直接操作（Retro）と、
+            Alice と対話しながら作業環境を組み立てる体験（Future）を自由に行き来できます。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="apps">
+      <div class="sec-head">
+        <span class="sec-kicker">Alice Ecosystem</span>
+        <h2>4 つのコア・ドメイン</h2>
+        <p>共通の UX 骨格と知識基盤を共有しながら、知的活動の 4 つの領域をシームレスにつなぎます（現在開発進行中）。</p>
+      </div>
+      <div class="grid">
+        <article class="card" style="--c: #2563eb;">
+          <div class="card-head">
+            <img src="assets/logo.png" alt="Alice Archive ロゴ" />
+            <div>
+              <h3>Alice Archive</h3>
+              <div class="role">知識・学習・記憶</div>
+            </div>
+          </div>
+          <p>
+            PDF・Web・教材を段階的に読み解き（IR）、原子的な知識カードへ抽出して間隔反復（SRS / FSRS）と問題演習で「使える知識」へ定着させます。
+          </p>
+          <div class="tags">
+            <span class="tag">Incremental Reading</span>
+            <span class="tag">FSRS</span>
+            <span class="tag">Atomic Cards</span>
+          </div>
+        </article>
+
+        <article class="card" style="--c: #9333ea;">
+          <div class="card-head">
+            <img src="assets/logo-inspire.png" alt="Alice Inspire ロゴ" />
+            <div>
+              <h3>Alice Inspire</h3>
+              <div class="role">創作・研究・制作</div>
+            </div>
+          </div>
+          <p>
+            蓄積した知識を起点に、インクリメンタルライティング（IW）・研究・開発・作品制作を小さなステップで前へ進める創作空間です。
+          </p>
+          <div class="tags">
+            <span class="tag">Incremental Writing</span>
+            <span class="tag">Projects</span>
+            <span class="tag">Drafts</span>
+          </div>
+        </article>
+
+        <article class="card" style="--c: #4f46e5;">
+          <div class="card-head">
+            <img src="assets/logo-admin.png" alt="Alice Admin ロゴ" />
+            <div>
+              <h3>Alice Admin</h3>
+              <div class="role">生活・予定・集中管理</div>
+            </div>
+          </div>
+          <p>
+            予定・時間配分・ルーティン・集中ロック（Lock-in）を通じて、意志力だけに頼らず継続できる行動環境を設計します。
+          </p>
+          <div class="tags">
+            <span class="tag">Schedule</span>
+            <span class="tag">Lock-in</span>
+            <span class="tag">Commitments</span>
+          </div>
+        </article>
+
+        <article class="card" style="--c: #db2777;">
+          <div class="card-head">
+            <img src="assets/logo-connect.png" alt="Alice Connect ロゴ" />
+            <div>
+              <h3>Alice Connect</h3>
+              <div class="role">人と知識・作品の接続</div>
+            </div>
+          </div>
+          <p>
+            学習の軌跡や制作物、知見を共有し、同じ探究心を持つ仲間とコラボレーションするための目的志向コミュニティ空間です。
+          </p>
+          <div class="tags">
+            <span class="tag">Knowledge Sharing</span>
+            <span class="tag">Collaboration</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="flow">
+      <div class="sec-head">
+        <span class="sec-kicker">Continuous Flow</span>
+        <h2>ひとつの連続した知的サイクル</h2>
+        <p>読む・理解する・覚える・創る・共有する、が途切れずにつながります。</p>
+      </div>
+      <div class="flow">
+        <div class="step">
+          <div class="step-num">STEP 01</div>
+          <h3>読む・抜き出す</h3>
+          <p>PDF や資料を少しずつ読み進め、大切な箇所だけを元の位置情報ごと非破壊で抽出します。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">STEP 02</div>
+          <h3>原子化・定着させる</h3>
+          <p>1 焦点・小チャンクのアトミックカードへ整理し、FSRS で忘却直前の最適なタイミングで復習します。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">STEP 03</div>
+          <h3>試す・創る</h3>
+          <p>身についた知識をキャンバスやプロジェクトへつなぎ、アウトプットと問題解決へ活かします。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">STEP 04</div>
+          <h3>共有し、学びへ還す</h3>
+          <p>成果や知見を共有し、得られたフィードバックを再び自分の知識ベースへ循環させます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="sec-head">
+        <span class="sec-kicker">Related Tools</span>
+        <h2>関連ツール・オープンソース</h2>
+      </div>
+      <div class="tools">
+        <div class="tool-card">
+          <img src="assets/logo-board.png" alt="Alice Board ロゴ" />
+          <div>
+            <h3>Alice Board</h3>
+            <p>無限キャンバス・有限ボード・チャートノートで思考と構造を視覚化するワークスペース。</p>
+          </div>
+        </div>
+        <div class="tool-card">
+          <img src="assets/logo.png" alt="Alice STEM Reader アイコン" />
+          <div>
+            <h3><a href="https://github.com/lua720s/Alice-STEM-Reader" target="_blank" rel="noopener noreferrer">Alice STEM Reader ↗</a></h3>
+            <p>数式・図表を含む STEM 教材の読み取りと OCR を支援するオープンソースツール（GitHub 公開中）。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <div>© 2026 Alice Series · Built by <a href="https://github.com/lua720s" target="_blank" rel="noopener noreferrer">Lua720s</a></div>
+      <div>Status: Active Development</div>
+    </div>
+  </footer>
+</body>
+</html>
